@@ -42,3 +42,5 @@ h1 { font-size: 30px; margin: 0 0 10px; }
 .heat .h1 { background: #bbf7d0; } .heat .h2 { background: #86efac; } .heat .h3 { background: #22c55e; } .heat .h4 { background: #15803d; }
 .skel { color: #a8a29e; background: repeating-linear-gradient(90deg, #f5f5f4, #fafaf9 40%, #f5f5f4 80%); display: flex; align-items: center; }
 .err { border-color: #fecaca; background: #fef2f2; } .err button { margin-top: 8px; }
+.extras { display: grid; grid-template-columns: 1fr 1fr; gap: 0 14px; margin-top: 18px; }
+.extras ul { margin: 0; padding-left: 18px; }

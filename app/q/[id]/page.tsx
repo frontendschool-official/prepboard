@@ -8,14 +8,24 @@ export async function generateStaticParams() {
   return (await getAllIds()).map((id) => ({ id: String(id) }));
 }
 
-export default async function QuestionPage({ params }: PageProps<"/q/[id]">) {
-  const { id } = await params;
-  const q = await getQuestion(Number(id));
+export default function QuestionPage({ params }: PageProps<"/q/[id]">) {
   return (
     <>
       <Suspense fallback={null}>
         <Greeting />
       </Suspense>
+      <Suspense fallback={<p className="muted">Loading question…</p>}>
+        <Question params={params} />
+      </Suspense>
+    </>
+  );
+}
+
+async function Question({ params }: { params: PageProps<"/q/[id]">["params"] }) {
+  const { id } = await params;
+  const q = await getQuestion(Number(id));
+  return (
+    <>
       <QuestionDetail id={Number(id)} />
       <Suspense fallback={<div className="card skel">Loading your attempts and the discussion…</div>}>
         <QuestionExtras id={Number(id)} topic={q?.topic ?? ""} />

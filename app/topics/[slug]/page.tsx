@@ -2,6 +2,7 @@ import { Suspense } from "react";
 import { notFound } from "next/navigation";
 import { topics, getQuestions } from "@/lib/questions";
 import { QuestionList } from "@/components/question-list";
+import { TopicNotes } from "@/components/topic-notes";
 
 export function generateStaticParams() {
   return topics.map((t) => ({ slug: t.slug }));
@@ -24,6 +25,9 @@ async function Topic({ params }: { params: PageProps<"/topics/[slug]">["params"]
   return (
     <>
       <h1>{topic.name}</h1>
+      <Suspense fallback={<div className="card skel">Loading your notes…</div>}>
+        <TopicNotes slug={slug} />
+      </Suspense>
       <QuestionList questions={list} />
     </>
   );

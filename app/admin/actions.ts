@@ -11,7 +11,7 @@ const Input = z.object({
   title: z.string().trim().min(10, "Title must be at least 10 characters").max(120, "Keep it under 120 characters"),
 });
 
-export type SaveState = { ok: boolean; message?: string; errors?: { title?: string[] } };
+export type SaveState = { ok: boolean; message?: string; errors?: { title?: string[] }; values?: { title: string } };
 
 export async function saveTitle(_prev: SaveState, formData: FormData): Promise<SaveState> {
   // 1. Who is calling? (never trust the page that rendered the form)
@@ -20,7 +20,10 @@ export async function saveTitle(_prev: SaveState, formData: FormData): Promise<S
 
   // 2. Is the input valid?
   const parsed = Input.safeParse({ id: formData.get("id"), title: formData.get("title") });
-  if (!parsed.success) return { ok: false, errors: z.flattenError(parsed.error).fieldErrors };
+  if (!parsed.success) {
+    // send the input back: React resets the form after an action, so we refill it
+    return { ok: false, errors: z.flattenError(parsed.error).fieldErrors, values: { title: String(formData.get("title") ?? "") } };
+  }
 
   // 3. Do the work, then tell the cache
   await new Promise((r) => setTimeout(r, 500)); // pretend: a slower real database write

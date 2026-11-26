@@ -16,7 +16,7 @@ export function EditForm({ id, title }: { id: number; title: string }) {
       <input type="hidden" name="id" value={id} />
       <label className="search">
         <span>Title</span>
-        <input name="title" defaultValue={title} aria-invalid={!!state.errors?.title} />
+        <input name="title" defaultValue={state.values?.title ?? title} aria-invalid={!!state.errors?.title} />
         {state.errors?.title && <small className="error">{state.errors.title[0]}</small>}
       </label>
       <SubmitButton />

@@ -1,5 +1,5 @@
 import "server-only";
-import { cache } from "react";
+import { cache, experimental_taintObjectReference as taintObjectReference } from "react";
 import { cacheLife } from "next/cache";
 import { cookies } from "next/headers";
 import { getCurrentUser } from "./dal";
@@ -28,11 +28,20 @@ export async function getAttempts(user: string, id: number) {
   console.log(`[cache miss] getAttempts(${user}, ${id})`);
   return query("attempts", 600, [{ at: "2 days ago", result: "partial" }, { at: "today", result: "solved" }]);
 }
-export async function getComments(id: number) {
-  return query("comments", 600, [
-    { by: "ananya", text: "The cleanup function is the key part interviewers look for." },
-    { by: "rahul", text: "Strict Mode double-invokes effects only in development." },
+export async function getCommentRows(id: number) {
+  const rows = await query("comments", 600, [
+    // rows as they come from the database
+    { by: "ananya", text: "The cleanup function is the key part interviewers look for.", email: "ananya@example.com", ip: "203.0.113.24" },
+    { by: "rahul", text: "Strict Mode double-invokes effects only in development.", email: "rahul@example.com", ip: "198.51.100.7" },
   ]);
+  // Mark raw rows: React throws if one is ever passed to a Client Component
+  for (const row of rows) taintObjectReference("Raw comment rows contain emails and IPs. Map them to public fields first.", row);
+  return rows;
+}
+
+// What the UI is allowed to see
+export async function getComments(id: number) {
+  return (await getCommentRows(id)).map(({ by, text }) => ({ by, text }));
 }
 export async function getRelated(topic: string) {
   "use cache";

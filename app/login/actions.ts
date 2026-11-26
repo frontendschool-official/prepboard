@@ -22,7 +22,14 @@ export async function login(_prev: { error?: string; user?: string }, formData: 
   });
   // A display-only cookie for the static marketing badge (EP 9). Never used for auth.
   (await cookies()).set("name", found.user, { sameSite: "lax", path: "/", maxAge: 7 * 24 * 60 * 60 });
-  redirect(parsed.data.next.startsWith("//") ? "/" : parsed.data.next);
+  redirect(safeNext(parsed.data.next));
+}
+
+// Only allow same-origin paths. "/\\evil.com" and "//evil.com" are other sites to a browser.
+function safeNext(next: string) {
+  const base = "http://prepboard.local";
+  const url = new URL(next, base);
+  return url.origin === base ? url.pathname + url.search : "/";
 }
 
 export async function logout() {

@@ -24,3 +24,4 @@ h1 { font-size: 30px; margin: 0 0 10px; }
 .bm { font: inherit; font-size: 14px; padding: 6px 12px; border: 1px solid #d6d3d1; border-radius: 99px; background: #fff; cursor: pointer; }
 .snippet { background: #1e1e2e; color: #e2e8f0; padding: 12px 14px; border-radius: 10px; font-size: 13px; overflow-x: auto; margin: 8px 0 4px; }
 .hljs-keyword { color: #c4b5fd; } .hljs-string { color: #86efac; } .hljs-number { color: #fdba74; } .hljs-title, .hljs-title.function_ { color: #93c5fd; } .hljs-comment { color: #94a3b8; } .hljs-attr, .hljs-attribute { color: #fde68a; }
+.link { font: inherit; font-size: 13px; color: #1d4ed8; background: none; border: 0; padding: 4px 0; cursor: pointer; }

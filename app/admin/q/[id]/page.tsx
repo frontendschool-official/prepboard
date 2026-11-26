@@ -1,6 +1,11 @@
 import { Suspense } from "react";
-import { getQuestion } from "@/lib/questions";
-import { saveTitle } from "../../actions";
+import { getAllIds, getQuestion } from "@/lib/questions";
+import { EditForm } from "@/components/edit-form";
+
+// Prerender the editor for known ids, so the form is in the HTML (works without JavaScript)
+export async function generateStaticParams() {
+  return (await getAllIds()).map((id) => ({ id: String(id) }));
+}
 
 export default function EditQuestion({ params }: PageProps<"/admin/q/[id]">) {
   return (
@@ -18,11 +23,7 @@ async function Editor({ params }: { params: PageProps<"/admin/q/[id]">["params"]
     <>
       <h1>Edit question {q.id}</h1>
       <p className="crumb">Current title: <b id="current">{q.title}</b></p>
-      <form action={saveTitle} className="card">
-        <input type="hidden" name="id" value={q.id} />
-        <label className="search"><span>Title</span><input name="title" defaultValue={q.title} /></label>
-        <button className="bm" type="submit">Save</button>
-      </form>
+      <EditForm id={q.id} title={q.title} />
     </>
   );
 }

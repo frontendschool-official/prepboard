@@ -1,13 +1,24 @@
 "use client";
 
-import { useState } from "react";
+import { useOptimistic, useState, startTransition } from "react";
+import { toggleBookmark } from "@/app/bookmarks/actions";
 
-// The only part that needs state, so the only part that ships JS
-export function BookmarkButton({ id }: { id: number }) {
-  const [saved, setSaved] = useState(false);
+// Show the new state immediately, roll back if the server says no
+export function BookmarkButton({ id, initial = false }: { id: number; initial?: boolean }) {
+  const [saved, setSaved] = useState(initial);
+  const [optimisticSaved, setOptimisticSaved] = useOptimistic(saved);
+
+  function onClick() {
+    startTransition(async () => {
+      setOptimisticSaved(!saved);
+      const res = await toggleBookmark(id, !saved);
+      if (res.ok) setSaved(res.saved);
+    });
+  }
+
   return (
-    <button className="bm" aria-pressed={saved} onClick={() => setSaved(!saved)} data-id={id}>
-      {saved ? "★ Saved" : "☆ Save"}
+    <button className="bm" aria-pressed={optimisticSaved} onClick={onClick} data-id={id}>
+      {optimisticSaved ? "★ Saved" : "☆ Save"}
     </button>
   );
 }

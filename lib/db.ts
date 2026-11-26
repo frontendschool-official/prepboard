@@ -14,7 +14,8 @@ async function query<T>(name: string, ms: number, value: T): Promise<T> {
 
 export async function getSessionRaw() {
   const user = (await cookies()).get("user")?.value ?? "guest";
-  return query("session", 150, { user, name: user === "devesh" ? "Devesh" : "Guest" });
+  const role = user === "devesh" ? "admin" : "user"; // stand-in until real auth in EP 13
+  return query("session", 150, { user, role, name: user === "devesh" ? "Devesh" : "Guest" });
 }
 // React cache(): one call per request, however many components ask
 export const getSession = cache(getSessionRaw);

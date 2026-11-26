@@ -14,8 +14,8 @@ export default function RootLayout({ children, modal }: LayoutProps<"/">) {
         <header className="top">
           <Link href="/" className="logo">PrepBoard</Link>
           <nav>
-            <Link href="/topics/react">React</Link>
-            <Link href="/topics/nextjs">Next.js</Link>
+            <Link href="/topics/react" prefetch>React</Link>
+            <Link href="/topics/nextjs" prefetch>Next.js</Link>
             <Link href="/progress">Progress</Link>
             <Link href="/about">About</Link>
           </nav>

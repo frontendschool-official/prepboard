@@ -1,5 +1,6 @@
 import { notFound } from "next/navigation";
 import { topics, getQuestions } from "@/lib/questions";
+import { QuestionList } from "@/components/question-list";
 
 export function generateStaticParams() {
   return topics.map((t) => ({ slug: t.slug }));
@@ -13,13 +14,7 @@ export default async function TopicPage({ params }: PageProps<"/topics/[slug]">)
   return (
     <>
       <h1>{topic.name}</h1>
-      <ol className="qs">
-        {list.map((q) => (
-          <li key={q.id}>
-            {q.title} <span className={`lvl ${q.level}`}>{q.level}</span>
-          </li>
-        ))}
-      </ol>
+      <QuestionList questions={list} />
     </>
   );
 }

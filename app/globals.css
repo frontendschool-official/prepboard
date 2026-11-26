@@ -18,3 +18,9 @@ h1 { font-size: 30px; margin: 0 0 10px; }
 .qs li { padding: 10px 0; font-size: 17px; }
 .lvl { font-size: 12px; padding: 2px 8px; border-radius: 99px; margin-left: 8px; background: #f5f5f4; }
 .lvl.Hard { background: #fee2e2; color: #b91c1c; } .lvl.Medium { background: #fef9c3; color: #a16207; } .lvl.Easy { background: #dcfce7; color: #15803d; }
+
+.qs { padding-left: 22px; }
+.qrow { display: flex; justify-content: space-between; align-items: center; gap: 16px; }
+.bm { font: inherit; font-size: 14px; padding: 6px 12px; border: 1px solid #d6d3d1; border-radius: 99px; background: #fff; cursor: pointer; }
+.snippet { background: #1e1e2e; color: #e2e8f0; padding: 12px 14px; border-radius: 10px; font-size: 13px; overflow-x: auto; margin: 8px 0 4px; }
+.hljs-keyword { color: #c4b5fd; } .hljs-string { color: #86efac; } .hljs-number { color: #fdba74; } .hljs-title, .hljs-title.function_ { color: #93c5fd; } .hljs-comment { color: #94a3b8; } .hljs-attr, .hljs-attribute { color: #fde68a; }

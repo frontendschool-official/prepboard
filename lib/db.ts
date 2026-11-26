@@ -1,5 +1,6 @@
 import "server-only";
 import { cache } from "react";
+import { cacheLife } from "next/cache";
 import { cookies } from "next/headers";
 
 // A fake database with realistic latency, and a log so we can SEE the timeline
@@ -18,7 +19,11 @@ export async function getSessionRaw() {
 // React cache(): one call per request, however many components ask
 export const getSession = cache(getSessionRaw);
 
+// The user is an ARGUMENT, so it's part of the cache key: one entry per user per question
 export async function getAttempts(user: string, id: number) {
+  "use cache";
+  cacheLife("minutes");
+  console.log(`[cache miss] getAttempts(${user}, ${id})`);
   return query("attempts", 600, [{ at: "2 days ago", result: "partial" }, { at: "today", result: "solved" }]);
 }
 export async function getComments(id: number) {
@@ -28,8 +33,14 @@ export async function getComments(id: number) {
   ]);
 }
 export async function getRelated(topic: string) {
+  "use cache";
+  cacheLife("hours");
+  console.log(`[cache miss] getRelated(${topic})`);
   return query("related", 600, ["When does useLayoutEffect run?", "How do you cancel a fetch in useEffect?"]);
 }
 export async function getStatsFor(id: number) {
+  "use cache";
+  cacheLife("minutes");
+  console.log(`[cache miss] getStatsFor(${id})`);
   return query("stats", 600, { attempts: 1284, solveRate: 0.62 });
 }

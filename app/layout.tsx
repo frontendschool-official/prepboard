@@ -16,6 +16,7 @@ export default function RootLayout({ children, modal }: LayoutProps<"/">) {
           <nav>
             <Link href="/topics/react">React</Link>
             <Link href="/topics/nextjs">Next.js</Link>
+            <Link href="/progress">Progress</Link>
             <Link href="/about">About</Link>
           </nav>
         </header>

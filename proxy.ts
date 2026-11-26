@@ -7,7 +7,7 @@ export function proxy(request: NextRequest) {
 
   // 1. Optimistic auth: no session cookie at all? Don't even render /admin.
   //    (The real check still happens next to the data: see the Server Action in EP 10.)
-  if (pathname.startsWith("/admin") && !request.cookies.has("user")) {
+  if (pathname.startsWith("/admin") && !request.cookies.has("session")) {
     const login = new URL("/login", request.url);
     login.searchParams.set("next", pathname);
     return NextResponse.redirect(login);

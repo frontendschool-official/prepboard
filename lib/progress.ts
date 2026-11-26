@@ -1,10 +1,10 @@
 import "server-only";
-import { cookies } from "next/headers";
+import { getCurrentUser } from "./dal";
 
 const wait = (ms: number) => new Promise((r) => setTimeout(r, ms));
 
 async function userId() {
-  return (await cookies()).get("user")?.value ?? "guest";
+  return (await getCurrentUser())?.user ?? "guest";
 }
 
 // Fast: a single indexed query

@@ -6,7 +6,7 @@ import { useEffect, useState } from "react";
 export function UserBadge() {
   const [user, setUser] = useState<string | null>(null);
   useEffect(() => {
-    setUser(document.cookie.match(/(?:^|; )user=([^;]+)/)?.[1] ?? "");
+    setUser(document.cookie.match(/(?:^|; )name=([^;]+)/)?.[1] ?? "");
   }, []);
   if (user === null) return null;
   return <span className="badge">{user ? `Hi, ${user}` : "Sign in"}</span>;

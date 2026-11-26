@@ -2,6 +2,7 @@ import "server-only";
 import { cache } from "react";
 import { cacheLife } from "next/cache";
 import { cookies } from "next/headers";
+import { getCurrentUser } from "./dal";
 
 // A fake database with realistic latency, and a log so we can SEE the timeline
 async function query<T>(name: string, ms: number, value: T): Promise<T> {
@@ -13,9 +14,9 @@ async function query<T>(name: string, ms: number, value: T): Promise<T> {
 }
 
 export async function getSessionRaw() {
-  const user = (await cookies()).get("user")?.value ?? "guest";
-  const role = user === "devesh" ? "admin" : "user"; // stand-in until real auth in EP 13
-  return query("session", 150, { user, role, name: user === "devesh" ? "Devesh" : "Guest" });
+  const s = await getCurrentUser(); // verified, signed cookie (lib/dal.ts)
+  const user = s?.user ?? "guest";
+  return query("session", 150, { user, role: s?.role ?? "user", name: user === "guest" ? "Guest" : user[0].toUpperCase() + user.slice(1) });
 }
 // React cache(): one call per request, however many components ask
 export const getSession = cache(getSessionRaw);

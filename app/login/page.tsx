@@ -1,8 +1,18 @@
-export default function Login() {
+import { Suspense } from "react";
+import { LoginForm } from "@/components/login-form";
+
+export default function Login({ searchParams }: PageProps<"/login">) {
   return (
     <>
       <h1>Sign in</h1>
-      <p className="muted">Real authentication arrives in episode 13.</p>
+      <Suspense fallback={null}>
+        <Form searchParams={searchParams} />
+      </Suspense>
     </>
   );
+}
+
+async function Form({ searchParams }: { searchParams: PageProps<"/login">["searchParams"] }) {
+  const next = (await searchParams).next;
+  return <LoginForm next={typeof next === "string" ? next : "/"} />;
 }

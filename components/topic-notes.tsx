@@ -1,10 +1,10 @@
-import { cookies } from "next/headers";
+import { getCurrentUser } from "@/lib/dal";
 import { navigation } from "next/cache";
 
 // Per-user and expensive: your private notes for a topic
 export async function TopicNotes({ slug }: { slug: string }) {
   await navigation(); // don't render this in prefetches: only when the user actually navigates
-  const user = (await cookies()).get("user")?.value ?? "guest";
+  const user = (await getCurrentUser())?.user ?? "guest";
   console.log(`[render] TopicNotes(${slug}) for ${user}`);
   await new Promise((r) => setTimeout(r, 400)); // pretend: load + render notes
   return (

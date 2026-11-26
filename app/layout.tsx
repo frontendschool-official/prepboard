@@ -7,7 +7,7 @@ export const metadata: Metadata = {
   description: "Frontend interview prep, one question at a time",
 };
 
-export default function RootLayout({ children }: LayoutProps<"/">) {
+export default function RootLayout({ children, modal }: LayoutProps<"/">) {
   return (
     <html lang="en">
       <body>
@@ -16,9 +16,11 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
           <nav>
             <Link href="/topics/react">React</Link>
             <Link href="/topics/nextjs">Next.js</Link>
+            <Link href="/about">About</Link>
           </nav>
         </header>
         <main>{children}</main>
+        {modal}
       </body>
     </html>
   );

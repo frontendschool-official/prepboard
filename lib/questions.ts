@@ -33,3 +33,14 @@ export async function getQuestions(topic?: string) {
   await new Promise((r) => setTimeout(r, 40));
   return topic ? questions.filter((q) => q.topic === topic) : questions;
 }
+
+export async function getQuestion(id: number) {
+  "use cache";
+  await new Promise((r) => setTimeout(r, 40));
+  return questions.find((q) => q.id === id) ?? null;
+}
+
+export async function getAllIds() {
+  "use cache";
+  return questions.map((q) => q.id);
+}

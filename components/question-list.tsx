@@ -1,3 +1,4 @@
+import Link from "next/link";
 import hljs from "highlight.js";
 import type { Question } from "@/lib/questions";
 import { BookmarkButton } from "./bookmark-button";
@@ -10,7 +11,7 @@ export function QuestionList({ questions }: { questions: Question[] }) {
       {questions.map((q) => (
         <li key={q.id}>
           <div className="qrow">
-            <span>{q.title} <span className={`lvl ${q.level}`}>{q.level}</span></span>
+            <span><Link href={`/q/${q.id}`}>{q.title}</Link> <span className={`lvl ${q.level}`}>{q.level}</span></span>
             <BookmarkButton id={q.id} />
           </div>
           {q.code && (

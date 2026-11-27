@@ -1,8 +1,18 @@
 import { Suspense } from "react";
+import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import { topics, getQuestions } from "@/lib/questions";
 import { QuestionList } from "@/components/question-list";
 import { TopicNotes } from "@/components/topic-notes";
+
+export async function generateMetadata({ params }: PageProps<"/topics/[slug]">): Promise<Metadata> {
+  const { slug } = await params;
+  const topic = topics.find((t) => t.slug === slug);
+  return topic
+    ? { title: `${topic.name} interview questions`, description: `${topic.name}: ${topic.blurb}. Practise with real interview questions.`,
+        alternates: { canonical: `/topics/${topic.slug}` } }
+    : { title: "Topic not found" };
+}
 
 export function generateStaticParams() {
   return topics.map((t) => ({ slug: t.slug }));

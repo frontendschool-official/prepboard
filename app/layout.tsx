@@ -3,8 +3,10 @@ import Link from "next/link";
 import "./globals.css";
 
 export const metadata: Metadata = {
-  title: "PrepBoard",
+  metadataBase: new URL(process.env.SITE_URL ?? "http://localhost:3000"),
+  title: { default: "PrepBoard: frontend interview prep", template: "%s · PrepBoard" },
   description: "Frontend interview prep, one question at a time",
+  openGraph: { siteName: "PrepBoard", type: "website" },
 };
 
 export default function RootLayout({ children, modal }: LayoutProps<"/">) {

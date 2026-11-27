@@ -1,6 +1,7 @@
-"use client";
+// Not interactive, so it doesn't need to be a Client Component at all.
+// Format once, on the server, with an explicit locale and time zone.
+const fmt = new Intl.DateTimeFormat("en-IN", { dateStyle: "medium", timeZone: "Asia/Kolkata" });
 
-// Shows when the question was added
 export function AskedOn({ iso }: { iso: string }) {
-  return <p className="muted">Added on {new Date(iso).toLocaleDateString()}</p>;
+  return <p className="muted">Added on {fmt.format(new Date(iso))}</p>;
 }

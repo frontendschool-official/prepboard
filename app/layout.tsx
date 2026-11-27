@@ -12,7 +12,7 @@ export const metadata: Metadata = {
 export default function RootLayout({ children, modal }: LayoutProps<"/">) {
   return (
     <html lang="en">
-      <body>
+      <body suppressHydrationWarning>
         <header className="top">
           <Link href="/" className="logo">PrepBoard</Link>
           <nav>

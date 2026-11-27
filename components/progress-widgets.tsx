@@ -1,4 +1,5 @@
 import { getStats, getActivity, getRecommendations } from "@/lib/progress";
+import { ActivityChart } from "./activity-chart";
 
 export async function Stats() {
   const s = await getStats();
@@ -16,7 +17,7 @@ export async function Activity() {
   return (
     <div className="card">
       <h2>Last 12 weeks</h2>
-      <div className="heat">{days.map((d, i) => <i key={i} className={`h${d}`} />)}</div>
+      <ActivityChart weeks={Array.from({ length: 12 }, (_, w) => ({ week: `W${w + 1}`, solved: days.slice(w * 7, w * 7 + 7).reduce((a, b) => a + b, 0) }))} />
     </div>
   );
 }

@@ -2,6 +2,8 @@
 
 import { useOptimistic, useState, startTransition } from "react";
 import { toggleBookmark } from "@/app/bookmarks/actions";
+import moment from "moment";
+import confetti from "canvas-confetti";
 
 // Show the new state immediately, roll back if the server says no
 export function BookmarkButton({ id, initial = false }: { id: number; initial?: boolean }) {
@@ -11,6 +13,7 @@ export function BookmarkButton({ id, initial = false }: { id: number; initial?: 
   function onClick() {
     startTransition(async () => {
       setOptimisticSaved(!saved);
+      if (!saved) confetti({ particleCount: 40, spread: 50 });
       const res = await toggleBookmark(id, !saved);
       if (res.ok) setSaved(res.saved);
     });
@@ -18,7 +21,7 @@ export function BookmarkButton({ id, initial = false }: { id: number; initial?: 
 
   return (
     <button className="bm" aria-pressed={optimisticSaved} onClick={onClick} data-id={id}>
-      {optimisticSaved ? "★ Saved" : "☆ Save"}
+      {optimisticSaved ? `★ Saved ${moment().fromNow()}` : "☆ Save"}
     </button>
   );
 }

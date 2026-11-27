@@ -23,18 +23,12 @@ export async function generateStaticParams() {
   return (await getAllIds()).map((id) => ({ id: String(id) }));
 }
 
-// the build complained, so: "allow a blocking route"
-export const instant = false;
-
-// show a "solved" badge at the top of the page
-export default async function QuestionPage({ params }: PageProps<"/q/[id]">) {
-  const { id } = await params;
-  const session = await getSession();
-  const attempts = await getAttempts(session.user, Number(id));
-  const solved = attempts.some((a) => a.result === "solved");
+export default function QuestionPage({ params }: PageProps<"/q/[id]">) {
   return (
     <>
-      {solved && <p className="streak">✓ You solved this one</p>}
+      <Suspense fallback={null}>
+        <SolvedBadge params={params} />
+      </Suspense>
       <Suspense fallback={null}>
         <Greeting />
       </Suspense>
@@ -69,4 +63,12 @@ async function Question({ params }: { params: PageProps<"/q/[id]">["params"] }) 
       </Suspense>
     </>
   );
+}
+
+// per-user, so it streams in: the rest of the page doesn't wait for it
+async function SolvedBadge({ params }: { params: PageProps<"/q/[id]">["params"] }) {
+  const { id } = await params;
+  const session = await getSession();
+  const attempts = await getAttempts(session.user, Number(id));
+  return attempts.some((a) => a.result === "solved") ? <p className="streak">✓ You solved this one</p> : null;
 }

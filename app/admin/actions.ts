@@ -29,6 +29,5 @@ export async function saveTitle(_prev: SaveState, formData: FormData): Promise<S
   await new Promise((r) => setTimeout(r, 500)); // pretend: a slower real database write
   await saveQuestion(parsed.data.id, parsed.data.title);
   updateTag(`question-${parsed.data.id}`);
-  updateTag("questions");
   return { ok: true, message: "Saved" };
 }

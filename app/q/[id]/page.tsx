@@ -4,6 +4,7 @@ import { getAllIds, getQuestion } from "@/lib/questions";
 import { QuestionDetail } from "@/components/question-detail";
 import { QuestionExtras } from "@/components/question-extras";
 import { Greeting } from "@/components/greeting";
+import { getSession, getAttempts } from "@/lib/db";
 
 export async function generateMetadata({ params }: PageProps<"/q/[id]">): Promise<Metadata> {
   const { id } = await params;
@@ -22,9 +23,18 @@ export async function generateStaticParams() {
   return (await getAllIds()).map((id) => ({ id: String(id) }));
 }
 
-export default function QuestionPage({ params }: PageProps<"/q/[id]">) {
+// the build complained, so: "allow a blocking route"
+export const instant = false;
+
+// show a "solved" badge at the top of the page
+export default async function QuestionPage({ params }: PageProps<"/q/[id]">) {
+  const { id } = await params;
+  const session = await getSession();
+  const attempts = await getAttempts(session.user, Number(id));
+  const solved = attempts.some((a) => a.result === "solved");
   return (
     <>
+      {solved && <p className="streak">✓ You solved this one</p>}
       <Suspense fallback={null}>
         <Greeting />
       </Suspense>
